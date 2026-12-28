@@ -13,17 +13,18 @@ Plain HTML, CSS and JavaScript, with no build step and no external libraries. Ev
 | `assets/js/site.js` | Light/dark theme toggle |
 | `assets/js/plot.js` | Small canvas plotting helpers (scales, axes, tooltips) |
 | `assets/js/ellipsoid.js` | Shaded 3-D ellipsoid renderer |
-| `research/<paper>/` | One folder per paper: `index.html`, `page.css`, `app.js` and `data/` |
+| `research/<paper>/` | One folder per paper: `index.html`, `app.js` and `data/` |
 | `tools/` | Scripts that build each paper's `data/` files from its public repository |
 
-## Asteroid shapes page
+## Data of the paper pages
 
-`research/asteroid-shapes/data/*.json` are built from the public repository
-[gaia-dr4-asteroid-shapes](https://github.com/sehajchawla/gaia-dr4-asteroid-shapes):
+Each page's `data/*.json` files are built from the paper's public repository:
 
 ```
 git clone https://github.com/sehajchawla/gaia-dr4-asteroid-shapes
-python3 tools/build_asteroid_data.py gaia-dr4-asteroid-shapes
+python3 tools/build_asteroid_data.py gaia-dr4-asteroid-shapes      # research/asteroid-shapes/data
+git clone https://github.com/sehajchawla/gaia-dr4-period-reliability
+python3 tools/build_periods_data.py gaia-dr4-period-reliability    # research/asteroid-periods/data
 ```
 
 ## Adding a paper
