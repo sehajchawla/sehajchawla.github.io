@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asteroid sizes, shapes and spin axes from Gaia DR4 · Sehaj Hitesh Chawla</title>
+<meta name="description" content="An interactive guide to measuring the sizes, shapes and spin axes of 1,301 asteroids from the image widths recorded by the Gaia spacecraft (Gaia Data Release 4).">
+<meta property="og:title" content="Asteroid sizes, shapes and spin axes from Gaia DR4">
+<meta property="og:description" content="Interactive explainer of the method: from Gaia image widths to 3-D shapes and spin axes of asteroids.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="page.css">
+<script src="../../assets/js/site.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="../../">Sehaj Hitesh Chawla</a>
+    <nav class="topnav" aria-label="Page sections">
+      <a class="hide-sm" href="#measure">Method</a>
+      <a class="hide-sm" href="#explore">Explore</a>
+      <a class="hide-sm" href="#catalog">Catalog</a>
+      <a href="https://arxiv.org/abs/2612.37966">Paper</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= hero ======================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Research · Planetary science · Gaia DR4</div>
+        <h1>Sizes, shapes and spin axes of asteroids from the image widths in Gaia DR4</h1>
+        <p class="lede">Every time an asteroid crosses <i>Gaia</i>’s camera, the spacecraft records how wide its image is. Those widths change as the asteroid turns. This page walks through how a few dozen widths per asteroid become a size in kilometres, a three-dimensional shape and the direction of its spin axis, with interactive versions of each step.</p>
+        <p class="byline sans">S. H. Chawla · arXiv:2612.37966 (2026) · astro-ph.EP</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://arxiv.org/abs/2612.37966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Read the paper</a>
+          <a class="btn" href="https://github.com/sehajchawla/gaia-dr4-asteroid-shapes"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.25394753"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Catalog (Zenodo)</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div id="hero3d" class="plot grab" aria-label="Rotating model of the asteroid (216) Kleopatra fitted from Gaia widths. Drag to turn it."></div>
+        <figcaption class="caption" id="heroCap">(216) Kleopatra as fitted from its <i>Gaia</i> widths. Drag to turn it.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>1,301</b><span>asteroids fitted with a rotating ellipsoid</span></div>
+        <div class="stat"><b>4.4%</b><span>scatter of the sizes about VLT/SPHERE images of 42 asteroids</span></div>
+        <div class="stat"><b>117</b><span>asteroids whose widths prove they are not spheres</span></div>
+        <div class="stat"><b>9°</b><span>median offset of 91 spin axes from published poles</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ======================= 1 ======================= -->
+    <section class="block" id="measure">
+      <div class="prose">
+        <div class="eyebrow">Step 1</div>
+        <h2>What <i>Gaia</i> measures</h2>
+        <p><i>Gaia</i> spins slowly and sweeps its telescopes across the sky, so each object drifts across the camera along one direction, the <em>scan direction</em>. Along that direction the camera records a one-dimensional profile of the image. A star is a point, so its profile is just the blur of the optics. An asteroid has a disk, so its profile is a little wider.</p>
+        <p>For each crossing (a <em>transit</em>), Gaia Data Release 4 gives the radius of the disk that best explains the profile, in units of the camera’s pixels along the scan (1 pixel = 58.9 milliarcseconds). Most asteroids are far smaller than a pixel, so the effect is subtle. Try it:</p>
+      </div>
+      <div class="widget" id="w-profile">
+        <div class="legend"><span><i class="ln" style="background:var(--ref)"></i>Star (point source)</span><span><i class="ln" style="background:var(--accent)"></i>Asteroid</span><span><i class="sq" style="background:color-mix(in srgb,var(--accent-2) 35%,transparent)"></i>Disk of the asteroid</span></div>
+        <div class="plot" id="profilePlot"></div>
+        <div class="controls cols-2">
+          <div class="ctl"><label for="rhoIn">Angular radius <output id="rhoOut"></output></label><input id="rhoIn" type="range" min="0" max="2" step="0.01" value="0.5"></div>
+          <div class="readout" style="margin:0"><div><dt>Profile width, relative to a star</dt><dd id="widthOut">–</dd></div><div><dt>Radius in milliarcseconds</dt><dd id="masOut">–</dd></div></div>
+        </div>
+        <p class="caption">Simplified illustration: the optical blur is drawn as a Gaussian 1.8 pixels wide (FWHM), and the asteroid as a uniformly bright disk, which is what a Lommel–Seeliger sphere looks like when the Sun is behind the observer. The real <i>Gaia</i> image model is more detailed. Below about 0.25 pixel the extra width is lost in the noise, which is why the paper trusts sizes only above that.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 2 ======================= -->
+    <section class="block" id="km">
+      <div class="prose">
+        <div class="eyebrow">Step 2</div>
+        <h2>From pixels to kilometres</h2>
+        <p>An angle becomes a size once the distance is known. With the angular radius <i>ρ</i> in pixels, the pixel scale <i>p</i> and the distance Δ between <i>Gaia</i> and the asteroid, the radius is simply</p>
+        <p class="formula"><i>R</i> = <i>ρ</i> · <i>p</i> · Δ</p>
+        <p>The distance changes from one transit to the next, as both <i>Gaia</i> and the asteroid move around the Sun. The paper recovers it for every transit from the published magnitudes. Converted this way, the four large moons of Uranus come out within about 2% of their <i>Voyager</i> sizes.</p>
+      </div>
+      <div class="widget">
+        <div class="controls cols-2" style="margin-top:0">
+          <div class="ctl"><label for="kmRho">Angular radius <i>ρ</i> <output id="kmRhoOut"></output></label><input id="kmRho" type="range" min="0.1" max="3" step="0.01" value="0.6"></div>
+          <div class="ctl"><label for="kmDist">Distance Δ <output id="kmDistOut"></output></label><input id="kmDist" type="range" min="0.5" max="5" step="0.01" value="1.8"></div>
+        </div>
+        <div class="readout">
+          <div><dt>Radius <i>R</i></dt><dd id="kmR">–</dd></div>
+          <div><dt>Diameter</dt><dd id="kmD">–</dd></div>
+          <div><dt>Comparable to</dt><dd id="kmCmp">–</dd></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3 ======================= -->
+    <section class="block" id="shape">
+      <div class="prose">
+        <div class="eyebrow">Step 3</div>
+        <h2>Why widths reveal shape</h2>
+        <p>An elongated asteroid looks wide or narrow along the scan depending on how it is turned at that moment. As it rotates, the width traces a curve with two peaks per turn. How deep the curve is depends on the shape; how it changes from one transit to the next, as the viewing direction and the scan direction change, depends on where the spin axis points.</p>
+        <p>The paper models every asteroid as a triaxial ellipsoid with semi-axes <i>a</i> ≥ <i>b</i> ≥ <i>c</i>, spinning about its shortest axis with its known rotation period. Change the shape and the viewing geometry below and watch the width that <i>Gaia</i> would record.</p>
+      </div>
+      <div class="widget">
+        <div class="widget-grid two">
+          <div>
+            <p class="panel-title">The asteroid as <i>Gaia</i> sees it</p>
+            <div class="plot grab" id="shapeView" aria-label="Rotating ellipsoid with the scan direction and its measured width"></div>
+          </div>
+          <div>
+            <p class="panel-title">Half-width along the scan, through one rotation</p>
+            <div class="plot" id="shapeCurve"></div>
+          </div>
+        </div>
+        <div class="controls cols-3">
+          <div class="ctl"><label for="baIn">Elongation <i>b</i>/<i>a</i> <output id="baOut"></output></label><input id="baIn" type="range" min="0.3" max="1" step="0.01" value="0.6"></div>
+          <div class="ctl"><label for="cbIn">Flattening <i>c</i>/<i>b</i> <output id="cbOut"></output></label><input id="cbIn" type="range" min="0.3" max="1" step="0.01" value="0.85"></div>
+          <div class="ctl"><label for="aspIn">Spin axis to line of sight <output id="aspOut"></output></label><input id="aspIn" type="range" min="0" max="90" step="1" value="70"></div>
+          <div class="ctl"><label for="psiIn">Scan direction on the sky <output id="psiOut"></output></label><input id="psiIn" type="range" min="0" max="180" step="1" value="20"></div>
+          <div class="ctl"><label for="phIn">Rotation phase <output id="phOut"></output></label><input id="phIn" type="range" min="0" max="360" step="1" value="0"></div>
+          <div class="ctl" style="align-self:end"><button class="btn" id="playBtn" type="button" style="width:100%;justify-content:center">Pause rotation</button></div>
+        </div>
+        <p class="caption">Lines: the two edges of the image along the scan direction (arrow). The half-width is the support function of the projected ellipsoid. Seen pole-on (0°) the curve still swings between <i>b</i> and <i>a</i>; seen equator-on (90°) it can drop to the short axis <i>c</i>. The flatness of the curve is what the significance test in Step 5 measures.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 4 ======================= -->
+    <section class="block" id="explore">
+      <div class="prose">
+        <div class="eyebrow">Step 4</div>
+        <h2>Fit explorer: the real data</h2>
+        <p>For each asteroid, the fit adjusts the three axes, the rotation phase and the direction of the spin axis until the model widths match the measured ones. Below are all 91 asteroids of the paper’s <em>shape sample</em>: those whose widths are significantly non-spherical, well resolved and with reliable sizes. Each point is one transit.</p>
+      </div>
+      <div class="widget" id="w-explore">
+        <div class="explore-head">
+          <div class="ctl" style="flex:1;min-width:14rem">
+            <label for="objSel">Asteroid</label>
+            <select id="objSel"></select>
+          </div>
+          <div class="chips" id="featured" aria-label="Featured asteroids"></div>
+        </div>
+        <div class="widget-grid side" style="margin-top:1rem">
+          <div>
+            <p class="panel-title">Measured and model radius for each transit</p>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Measured (± error)</span><span><i class="ring" style="border-color:var(--accent-2)"></i>Ellipsoid model</span></div>
+            <div class="plot" id="fitPlot"></div>
+          </div>
+          <div>
+            <p class="panel-title">Fitted shape (to scale, spin axis vertical)</p>
+            <div class="plot grab" id="fitShape" aria-label="Fitted ellipsoid of the selected asteroid. Drag to turn it."></div>
+          </div>
+        </div>
+        <div class="widget-grid side" style="margin-top:1rem">
+          <div>
+            <p class="panel-title">Spin axis on the sky (ecliptic coordinates)</p>
+            <div class="legend"><span><i style="background:var(--accent)"></i>This fit (both ends of the axis)</span><span><i class="sq ring" style="border-color:var(--accent-2)"></i>Published pole (LCDB)</span><span><i class="ring" style="border-color:var(--ref)"></i><em>Gaia</em> DR4 lightcurve pole</span></div>
+            <div class="plot" id="polePlot"></div>
+          </div>
+          <div>
+            <dl class="readout" id="fitFacts"></dl>
+            <p class="caption" id="fitNote"></p>
+          </div>
+        </div>
+        <p class="caption">The model is evaluated at each transit, with that transit’s distance and scan direction, so the points do not follow a single smooth curve. Radii are in kilometres: the measured angular radius times the distance. The widths alone do not tell which end of the axis is north for most asteroids, so both ends are shown.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 5 ======================= -->
+    <section class="block" id="significance">
+      <div class="prose">
+        <div class="eyebrow">Step 5</div>
+        <h2>Is it really not a sphere?</h2>
+        <p>An ellipsoid has more freedom than a sphere, so it always fits noisy data at least a little better. The improvement is measured by Δχ², the drop in the misfit when the sphere is replaced by the ellipsoid. To know how large Δχ² gets by chance, every asteroid was replaced by a simulated <em>sphere</em> with its own transit times, distances and noise, and the simulation was fitted exactly like the real data: more than 6,000 simulated spheres in all.</p>
+        <p>The false-alarm probability (FAP) of an asteroid is the fraction of simulated spheres in its group that reach its Δχ². The paper calls a shape significant when FAP ≤ 0.002. Move the threshold and compare the simulated spheres with the real asteroids:</p>
+      </div>
+      <div class="widget">
+        <div class="ctl"><label for="binSel">Group of asteroids (by apparent size and number of transits)</label><select id="binSel"></select></div>
+        <div class="legend" style="margin-top:.8rem"><span><i class="ln" style="background:var(--ref)"></i>Simulated spheres</span><span><i class="ln" style="background:var(--accent)"></i>Real asteroids</span></div>
+        <div class="plot" id="nullPlot"></div>
+        <div class="controls cols-2">
+          <div class="ctl"><label for="thrIn">Δχ² threshold <output id="thrOut"></output></label><input id="thrIn" type="range" min="0" max="150" step="1" value="60"></div>
+          <div class="ctl" style="align-self:end"><button class="btn" id="thrSnap" type="button" style="width:100%;justify-content:center">Set to the paper’s threshold (FAP = 0.002)</button></div>
+        </div>
+        <div class="readout">
+          <div><dt>Spheres above threshold</dt><dd id="nullAbove">–</dd></div>
+          <div><dt>False-alarm probability</dt><dd id="fapOut">–</dd></div>
+          <div><dt>Real asteroids above</dt><dd id="dataAbove">–</dd></div>
+          <div><dt>Expected by chance</dt><dd id="expOut">–</dd></div>
+        </div>
+        <p class="caption">Curves show the fraction of each set with Δχ² at or above the value on the horizontal axis. Where the blue curve lies far above the grey one, real asteroids are more elongated than noise can explain. Small, faint asteroids need a much larger Δχ² to pass, because noise alone produces large values for them.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 6 ======================= -->
+    <section class="block" id="validation">
+      <div class="prose">
+        <div class="eyebrow">Step 6</div>
+        <h2>Checking against known sizes</h2>
+        <p>The method was tested on bodies whose sizes are known independently: moons of Uranus, Saturn and Jupiter measured by spacecraft, and 42 large asteroids imaged with adaptive optics by the SPHERE instrument on the Very Large Telescope. For the asteroids, compare the simple sphere with the fitted ellipsoid.</p>
+      </div>
+      <div class="widget">
+        <div class="chips" id="valMode" role="group" aria-label="Validation set">
+          <button class="chip" type="button" data-mode="ell" aria-pressed="true">SPHERE asteroids: ellipsoid</button>
+          <button class="chip" type="button" data-mode="sph" aria-pressed="false">SPHERE asteroids: sphere</button>
+          <button class="chip" type="button" data-mode="sat" aria-pressed="false">Planetary moons</button>
+        </div>
+        <div class="plot" id="valPlot" style="margin-top:.8rem"></div>
+        <div class="readout" id="valStats"></div>
+        <p class="caption" id="valCaption"></p>
+      </div>
+    </section>
+
+    <!-- ======================= catalog ======================= -->
+    <section class="block" id="catalog">
+      <div class="prose">
+        <div class="eyebrow">Data</div>
+        <h2>The catalog</h2>
+        <p>All 1,301 asteroids, with flags for usable sizes and shapes. Sizes are trustworthy only where flagged <span class="badge ok">size</span>, and shapes and spin axes only where flagged <span class="badge ok">shape</span>; tap a shape-sample asteroid to open it in the explorer. The full table, with uncertainties and comparison values, is on <a href="https://doi.org/10.5281/zenodo.25394753">Zenodo</a> and <a href="https://github.com/sehajchawla/gaia-dr4-asteroid-shapes">GitHub</a>.</p>
+      </div>
+      <div class="widget">
+        <div class="cat-head">
+          <input type="search" id="catSearch" placeholder="Search by name or number, e.g. Psyche or 16" aria-label="Search the catalog">
+          <div class="chips" id="catFilter" role="group" aria-label="Filter">
+            <button class="chip" type="button" data-f="all" aria-pressed="false">All</button>
+            <button class="chip" type="button" data-f="size" aria-pressed="true">Usable size</button>
+            <button class="chip" type="button" data-f="shape" aria-pressed="false">Shape sample</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="data" id="catTable"></table></div>
+        <div class="pager"><button class="btn" id="pgPrev" type="button">Previous</button><span id="pgInfo"></span><button class="btn" id="pgNext" type="button">Next</button></div>
+      </div>
+    </section>
+
+    <!-- ======================= cite ======================= -->
+    <section class="block" id="cite">
+      <div class="prose">
+        <div class="eyebrow">Cite</div>
+        <h2>Paper, code and data</h2>
+        <p>Chawla, S. H. (2026). <em>Sizes, shapes and spin axes of asteroids from the image-profile angular sizes in Gaia Data Release 4.</em> arXiv:<a href="https://arxiv.org/abs/2612.37966">2612.37966</a>.</p>
+        <p>Code and catalog: <a href="https://github.com/sehajchawla/gaia-dr4-asteroid-shapes">github.com/sehajchawla/gaia-dr4-asteroid-shapes</a>, archived at <a href="https://doi.org/10.5281/zenodo.25394753">doi:10.5281/zenodo.25394753</a>. Code under the MIT licence; catalog under CC BY 4.0.</p>
+        <p class="note">Everything plotted on this page is computed from the public catalog and code; nothing is simulated except where a caption says so (Step 1 and the simulated spheres of Step 5). This work uses data from the European Space Agency mission <i>Gaia</i>, processed by the Gaia Data Processing and Analysis Consortium.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">© 2026 Sehaj Hitesh Chawla · <a href="../../">All research</a> · Page source on <a href="https://github.com/sehajchawla/sehajchawla.github.io">GitHub</a></div>
+</footer>
+</body>
+</html>
