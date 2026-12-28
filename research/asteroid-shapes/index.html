@@ -12,7 +12,6 @@
 <meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/css/site.css">
-<link rel="stylesheet" href="page.css">
 <script src="../../assets/js/site.js"></script>
 <script type="module" src="app.js"></script>
 </head>
@@ -38,7 +37,7 @@
         <div class="eyebrow">Research · Planetary science · Gaia DR4</div>
         <h1>Sizes, shapes and spin axes of asteroids from the image widths in Gaia DR4</h1>
         <p class="lede">Every time an asteroid crosses <i>Gaia</i>’s camera, the spacecraft records how wide its image is. Those widths change as the asteroid turns. This page walks through how a few dozen widths per asteroid become a size in kilometres, a three-dimensional shape and the direction of its spin axis, with interactive versions of each step.</p>
-        <p class="byline sans">S. H. Chawla · arXiv:2612.37966 (2026) · astro-ph.EP</p>
+        <p class="byline sans">S. H. Chawla · arXiv:2612.37966 (2026) · astro-ph.EP · This page follows arXiv v1.</p>
         <div class="btn-row">
           <a class="btn primary" href="https://arxiv.org/abs/2612.37966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Read the paper</a>
           <a class="btn" href="https://github.com/sehajchawla/gaia-dr4-asteroid-shapes"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
@@ -162,7 +161,7 @@
         <div class="widget-grid side" style="margin-top:1rem">
           <div>
             <p class="panel-title">Spin axis on the sky (ecliptic coordinates)</p>
-            <div class="legend"><span><i style="background:var(--accent)"></i>This fit (both ends of the axis)</span><span><i class="sq ring" style="border-color:var(--accent-2)"></i>Published pole (LCDB)</span><span><i class="ring" style="border-color:var(--ref)"></i><em>Gaia</em> DR4 lightcurve pole</span></div>
+            <div class="legend"><span><i style="background:var(--accent)"></i>This fit (both ends of the axis)</span><span><i class="sq ring" style="border-color:var(--accent-2)"></i>Published pole (LCDB)</span><span><i class="ring" style="border-color:var(--ref)"></i><b style="font-weight:inherit"><em>Gaia</em> DR4 lightcurve pole</b></span></div>
             <div class="plot" id="polePlot"></div>
           </div>
           <div>
@@ -247,7 +246,7 @@
         <h2>Paper, code and data</h2>
         <p>Chawla, S. H. (2026). <em>Sizes, shapes and spin axes of asteroids from the image-profile angular sizes in Gaia Data Release 4.</em> arXiv:<a href="https://arxiv.org/abs/2612.37966">2612.37966</a>.</p>
         <p>Code and catalog: <a href="https://github.com/sehajchawla/gaia-dr4-asteroid-shapes">github.com/sehajchawla/gaia-dr4-asteroid-shapes</a>, archived at <a href="https://doi.org/10.5281/zenodo.25394753">doi:10.5281/zenodo.25394753</a>. Code under the MIT licence; catalog under CC BY 4.0.</p>
-        <p class="note">Everything plotted on this page is computed from the public catalog and code; nothing is simulated except where a caption says so (Step 1 and the simulated spheres of Step 5). This work uses data from the European Space Agency mission <i>Gaia</i>, processed by the Gaia Data Processing and Analysis Consortium.</p>
+        <p class="note">This page follows arXiv v1; the version published in a journal may differ. Everything plotted on this page is computed from the public catalog and code; nothing is simulated except where a caption says so (Step 1 and the simulated spheres of Step 5). This work uses data from the European Space Agency mission <i>Gaia</i>, processed by the Gaia Data Processing and Analysis Consortium.</p>
       </div>
     </section>
   </div>

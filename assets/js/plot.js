@@ -52,6 +52,7 @@ export function logScale(d0, d1, r0, r1) {
   f.inv = p => 10 ** (l0 + (p - r0) / (r1 - r0) * (l1 - l0)); f.domain = [d0, d1]; f.log = true; return f;
 }
 export function niceTicks(a, b, n = 5) {
+  if (a > b) [a, b] = [b, a];
   const span = b - a; const step0 = span / Math.max(1, n);
   const mag = 10 ** Math.floor(Math.log10(step0)); const err = step0 / mag;
   const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;

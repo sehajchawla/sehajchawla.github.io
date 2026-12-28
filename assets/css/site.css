@@ -195,3 +195,28 @@ table.data tbody tr.clickable td:nth-child(2) { color: var(--link); }
 .formula { font: 1.05rem/1.4 var(--serif); text-align: center; padding: .6rem; margin: 1rem 0; }
 .formula i { font-style: italic; }
 footer.site { border-top: 1px solid var(--border); padding: 2rem 0 3rem; font: .85rem/1.6 var(--sans); color: var(--text-2); }
+.hero { padding: 2rem 0 2.5rem; }
+@media (min-width: 720px) { .hero { padding: 3.5rem 0 3rem; } }
+.hero-grid { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; } }
+.lede { font-size: 1.08em; color: var(--text); max-width: 38rem; }
+.byline { color: var(--text-2); font-size: .9rem; margin: 0 0 1.1rem; }
+.hero-fig { margin: 0; }
+.hero-fig .caption { text-align: center; }
+.explore-head { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; }
+.cat-head { display: grid; gap: .7rem; }
+@media (min-width: 720px) { .cat-head { grid-template-columns: 1fr auto; align-items: center; } }
+#fitFacts { margin-top: 0; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.seg button { font: 500 .85rem/1 var(--sans); border: 0; background: var(--surface); color: var(--text-2); padding: .6rem .85rem; cursor: pointer; min-height: 2.4rem; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+table.simple { border-collapse: collapse; width: 100%; font: .85rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+table.simple th, table.simple td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; }
+table.simple th:first-child, table.simple td:first-child { text-align: left; }
+table.simple th { color: var(--text-2); font-weight: 600; }
+.result { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+.result h3 { margin: 0 0 .2rem; }
+.score-big { font: 700 2.2rem/1 var(--sans); letter-spacing: -.02em; }
+.meter { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; margin: .5rem 0 .2rem; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+ul.tight { margin: .4rem 0 0; padding-left: 1.2rem; font: .9rem/1.5 var(--sans); color: var(--text-2); }

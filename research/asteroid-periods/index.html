@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How reliable are the Gaia DR4 asteroid rotation periods? · Sehaj Hitesh Chawla</title>
+<meta name="description" content="An interactive guide to the reliability of the 55,000 asteroid rotation periods in Gaia Data Release 4: period doubling, aliases of Gaia's spin, and a reliability score for every period.">
+<meta property="og:title" content="How reliable are the Gaia DR4 asteroid rotation periods?">
+<meta property="og:description" content="Fold real Gaia photometry, see why periods get doubled or aliased, and look up the reliability score of any asteroid.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="../../">Sehaj Hitesh Chawla</a>
+    <nav class="topnav" aria-label="Page sections">
+      <a class="hide-sm" href="#fold">Method</a>
+      <a class="hide-sm" href="#score">Score</a>
+      <a class="hide-sm" href="#lookup">Look up</a>
+      <a href="https://arxiv.org/abs/2612.40184">Paper</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Research · Asteroid rotation · Gaia DR4</div>
+        <h1>How reliable are the asteroid rotation periods in Gaia DR4?</h1>
+        <p class="lede"><i>Gaia</i> Data Release 4 gives rotation periods for about 55,500 asteroids, worked out from a few dozen brightness measurements each. Comparing them with periods measured from the ground shows that three in four are right, explains why many of the others are wrong, and leads to a score that says how far each period can be trusted.</p>
+        <p class="byline sans">S. H. Chawla · arXiv:2612.40184 (2026) · astro-ph.EP · This page follows arXiv v1.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://arxiv.org/abs/2612.40184"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Read the paper</a>
+          <a class="btn" href="https://github.com/sehajchawla/gaia-dr4-period-reliability"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.25573170"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Scores (Zenodo)</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div id="hero" class="plot" aria-label="Illustration: a spinning elongated asteroid and its brightness curve, sampled sparsely by Gaia"></div>
+        <figcaption class="caption">Illustration: an elongated asteroid brightens twice per rotation. <i>Gaia</i> catches it only now and then (dots), so the period has to be pieced together from scattered points.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>76%</b><span>of DR4 periods agree with the most reliable ground-based periods</span></div>
+        <div class="stat"><b>7.5%</b><span>of low-amplitude periods are doubled, against 0.3% at high amplitude</span></div>
+        <div class="stat"><b>11%</b><span>of fast rotators (2.4–4 h) land on an alias of <i>Gaia</i>’s 6-hour spin</span></div>
+        <div class="stat"><b>95%</b><span>correct among the 59% of periods with a score of at least 0.8</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ======================= 1 ======================= -->
+    <section class="block" id="fold">
+      <div class="prose">
+        <div class="eyebrow">Step 1</div>
+        <h2>Finding a period in scattered points</h2>
+        <p>An asteroid’s brightness rises and falls as it turns. From the ground, observers follow it for hours and see the whole curve. <i>Gaia</i> instead catches each asteroid a few dozen times over five and a half years, once per crossing of its field of view. To find the period, one tries many trial periods, folds the measurements at each (plots them against rotation phase), and asks how well a smooth curve fits.</p>
+        <p>Below are the real DR4 measurements of four objects from the paper. The top plot shows how much of the brightness variation a smooth two-harmonic curve explains at every trial period. Tap or click it to fold the data at that period, or use the buttons.</p>
+      </div>
+      <div class="widget">
+        <div class="chips" id="exChips" role="group" aria-label="Object"></div>
+        <p class="panel-title" style="margin-top:1rem">Trial periods: how well a smooth curve fits</p>
+        <div class="legend"><span><i class="ln" style="background:var(--accent-2)"></i>Ground-based period</span><span><i class="ln" style="background:var(--accent)"></i>DR4 period</span><span><i class="ln" style="background:var(--text)"></i>Your choice</span></div>
+        <div class="plot" id="pgPlot" style="cursor:crosshair"></div>
+        <div class="btn-row" style="margin:.8rem 0 0">
+          <button class="btn" type="button" id="foldRef">Fold at ground-based period</button>
+          <button class="btn" type="button" id="foldDr4">Fold at DR4 period</button>
+        </div>
+        <p class="panel-title" style="margin-top:1.1rem">Measurements folded at <span id="foldP">–</span> (two rotations shown)</p>
+        <div class="plot" id="foldPlot"></div>
+        <div class="readout" id="foldFacts"></div>
+        <p class="caption" id="exNote"></p>
+        <p class="caption">One point per transit, corrected for light travel time and for the brightening near opposition (a linear phase function). The fold period is fine-tuned within ±0.1% to the best fit, as in the paper, because the viewing geometry changes over the mission. Brighter is up.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 2 ======================= -->
+    <section class="block" id="doubling">
+      <div class="prose">
+        <div class="eyebrow">Step 2</div>
+        <h2>Why periods get doubled</h2>
+        <p>The DR4 model is a spinning ellipsoid, and an ellipsoid always brightens <em>twice</em> per rotation, once for each end. Most elongated asteroids do the same, so the model works. But a nearly round asteroid, or one with a bright patch on one side, brightens only once per rotation. The ellipsoid can match that only by turning twice as slowly, and DR4 then reports twice the true period. Hygiea in Step 1 is an example.</p>
+        <p>Low-amplitude lightcurves are the ones most likely to be single-peaked, so doubling depends strongly on amplitude:</p>
+      </div>
+      <div class="widget">
+        <div class="widget-grid two">
+          <div>
+            <p class="panel-title">Doubled periods, as a share of correct + doubled (U = 3)</p>
+            <div class="plot" id="ampPlot"></div>
+            <p class="caption">Bars: 68% binomial intervals. Bins with fewer than 10 asteroids are not shown.</p>
+          </div>
+          <div>
+            <p class="panel-title">Tidally locked moons: the period is known exactly</p>
+            <div class="table-wrap" style="margin-top:0"><table class="simple" id="satTable"></table></div>
+            <p class="caption">These moons always show the same face to their planet, so they rotate once per orbit, and their brightness varies once per rotation because one side is brighter. DR4 gives about twice the orbital period for every one of them. Phoebe, which is not locked, and the round asteroid Hygiea behave the same way. These are bright objects with certain periods, so the doubling comes from the model, not from noisy data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3 ======================= -->
+    <section class="block" id="aliases">
+      <div class="prose">
+        <div class="eyebrow">Step 3</div>
+        <h2>Echoes of <i>Gaia</i>’s own spin</h2>
+        <p><i>Gaia</i> rotates once every 6 hours, so its observations come in a regular rhythm. Sampling a periodic signal with a regular rhythm creates <em>aliases</em>: false frequencies that fit the data almost as well as the true one. It is easiest to think in terms of the lightcurve frequency <i>F</i> = 48 / <i>P</i>, in cycles per day for <i>P</i> in hours (two brightness maxima per rotation). Peaks in the sampling pattern at multiples of 4 cycles per day map a true frequency <i>F</i> to false ones such as <i>F</i> − 12 or 12 − <i>F</i>.</p>
+      </div>
+      <div class="widget">
+        <div class="widget-grid two">
+          <div>
+            <p class="panel-title">Spectral window of the DR4 sampling</p>
+            <div class="plot" id="winPlot"></div>
+            <p class="caption">Power of the sampling pattern at each frequency, from the transit times of 300 asteroids. The peaks at multiples of 4 cycles per day come from the 6-hour spin.</p>
+          </div>
+          <div>
+            <p class="panel-title">Ground-based against DR4 lightcurve frequency (U ≥ 2)</p>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Correct</span><span><i style="background:var(--accent-3)"></i><b style="font-weight:inherit">Alias of <em>Gaia</em>’s spin</b></span><span><i style="background:var(--ref)"></i>Other</span></div>
+            <div class="plot" id="ffPlot"></div>
+          </div>
+        </div>
+        <div class="controls cols-2">
+          <div class="ctl"><label for="aliasP">True rotation period <output id="aliasPOut"></output></label><input id="aliasP" type="range" min="0" max="1000" step="1" value="300"></div>
+          <div class="readout" id="aliasOut" style="margin:0"></div>
+        </div>
+        <p class="caption">Move the slider to see where a true period would be sent by the five alias families found in the paper (dashed lines in the right-hand plot). The family <i>F</i><sub>DR4</sub> = <i>F</i> − 12 sends a 3-hour rotator to 12 hours, a perfectly ordinary-looking period. Aliases affect 11% of fast rotators (2.4–4 h) but almost no slow ones.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 4 ======================= -->
+    <section class="block" id="compare">
+      <div class="prose">
+        <div class="eyebrow">Step 4</div>
+        <h2>How often is DR4 right?</h2>
+        <p>For 15,568 asteroids, the Asteroid Lightcurve Database (LCDB) has a ground-based period with a quality code <i>U</i> of 2 or 3; 3,696 of them have <i>U</i> = 3, an unambiguous period. A DR4 period counts as correct when it agrees within 2%. The histogram shows the ratio of the two periods. Narrow the amplitude range to see how strongly success depends on it.</p>
+      </div>
+      <div class="widget">
+        <div class="seg" id="uSel" role="group" aria-label="Quality of the ground-based periods">
+          <button type="button" data-u="3" aria-pressed="true">U = 3 (3,696)</button>
+          <button type="button" data-u="2" aria-pressed="false">U ≥ 2 (15,568)</button>
+        </div>
+        <div class="legend" style="margin-top:.8rem"><span><i class="sq" style="background:var(--accent)"></i>Correct</span><span><i class="sq" style="background:var(--accent-2)"></i>Doubled or halved</span><span><i class="sq" style="background:var(--accent-3)"></i><b style="font-weight:inherit">Alias of <em>Gaia</em>’s spin</b></span><span><i class="sq" style="background:var(--ref)"></i>Other</span></div>
+        <div class="plot" id="ratioPlot"></div>
+        <div class="controls cols-2">
+          <div class="ctl"><label for="aMin">Smallest amplitude <output id="aMinOut"></output></label><input id="aMin" type="range" min="0" max="1" step="0.01" value="0"></div>
+          <div class="ctl"><label for="aMax">Largest amplitude <output id="aMaxOut"></output></label><input id="aMax" type="range" min="0.05" max="1.5" step="0.01" value="1.5"></div>
+        </div>
+        <div class="readout" id="ratioOut"></div>
+        <p class="caption">Amplitude: the largest lightcurve amplitude listed in the LCDB, in magnitudes. The top of the range includes everything above it. Ratios below 0.1 or above 10 are counted in the end bins.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 5 ======================= -->
+    <section class="block" id="score">
+      <div class="prose">
+        <div class="eyebrow">Step 5</div>
+        <h2>A reliability score for every period</h2>
+        <p>The DR4 table contains clues to whether a period is right: how well the model fits, the fitted elongation, the quality flags, the period itself and more. A classifier trained on the 15,568 asteroids with ground-based periods turns these columns into a <em>reliability score</em>: the probability that the period is correct. The scores shown here are out-of-fold, meaning each asteroid was scored by a model that never saw it.</p>
+      </div>
+      <div class="widget">
+        <div class="widget-grid two">
+          <div>
+            <p class="panel-title">Scores of correct and wrong periods (U = 3)</p>
+            <div class="legend"><span><i class="sq" style="background:var(--accent)"></i>Correct</span><span><i class="sq" style="background:var(--accent-2)"></i>Wrong</span></div>
+            <div class="plot" id="scoreHist"></div>
+          </div>
+          <div>
+            <p class="panel-title">Is the score a probability? (U = 3)</p>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Observed fraction correct</span><span><i class="ln" style="background:var(--ref)"></i>Perfect calibration</span></div>
+            <div class="plot" id="calPlot"></div>
+          </div>
+        </div>
+        <div class="controls cols-2">
+          <div class="ctl"><label for="sThr">Keep periods with score at least <output id="sThrOut"></output></label><input id="sThr" type="range" min="0" max="0.99" step="0.01" value="0.8"></div>
+          <div></div>
+        </div>
+        <div class="readout" id="scoreOut"></div>
+        <p class="caption">Precision: the fraction of kept periods that are correct. The score has a cost: it rejects almost all periods above 200 hours, although about a fifth of them are correct. For the 39,920 DR4 asteroids without a ground-based period, the score predicts a success rate of about 50%, an estimate that may be biased either way.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 6 ======================= -->
+    <section class="block" id="lookup">
+      <div class="prose">
+        <div class="eyebrow">Look up</div>
+        <h2>Check any DR4 period</h2>
+        <p>Type the name or number of any of the 55,488 asteroids with a DR4 period. The first search downloads the table (about 1 MB).</p>
+      </div>
+      <div class="widget">
+        <input type="search" id="lkIn" placeholder="e.g. Hygiea, 10, Eros or 433" aria-label="Asteroid name or number" autocomplete="off">
+        <div id="lkSuggest" class="chips" style="margin-top:.6rem"></div>
+        <div id="lkOut"></div>
+      </div>
+    </section>
+
+    <section class="block" id="cite">
+      <div class="prose">
+        <div class="eyebrow">Cite</div>
+        <h2>Paper, code and data</h2>
+        <p>Chawla, S. H. (2026). <em>A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases.</em> arXiv:<a href="https://arxiv.org/abs/2612.40184">2612.40184</a>.</p>
+        <p>Code and scores for every DR4 period: <a href="https://github.com/sehajchawla/gaia-dr4-period-reliability">github.com/sehajchawla/gaia-dr4-period-reliability</a>, archived at <a href="https://doi.org/10.5281/zenodo.25573170">doi:10.5281/zenodo.25573170</a>. Code under the MIT licence; tables under CC BY 4.0.</p>
+        <p class="note">This page follows arXiv v1; the version published in a journal may differ. Everything plotted is computed from the public tables, except the illustration at the top. Ground-based periods are from the Asteroid Lightcurve Database (release of 1 October 2023). This work uses data from the European Space Agency mission <i>Gaia</i>, processed by the Gaia Data Processing and Analysis Consortium.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">© 2026 Sehaj Hitesh Chawla · <a href="../../">All research</a> · Page source on <a href="https://github.com/sehajchawla/sehajchawla.github.io">GitHub</a></div>
+</footer>
+</body>
+</html>
